@@ -42,6 +42,9 @@ return {
     find_buffer         = "<leader>b",
     find_document_symbols = "<leader>S",
     find_workspace_symbols = "<leader>W",
+    -- 按键 / 命令面板：Telescope 列出全部可用快捷键与命令（VSCode 风格）
+    keymap_palette      = "<leader>?",
+    command_palette     = "<leader>;",
     -- Use the to close telescope window. <C-c> is the default setting, can't edit it here.
     -- close_telescope  = "<C-c>",
 

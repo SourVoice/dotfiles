@@ -65,6 +65,8 @@ Neovim 另外提供：
 | 当前文件符号 | `,S` |
 | 工作区符号 | `,W` |
 | 缓冲区编号跳转 | `,B` |
+| 快捷键面板（列出全部按键） | `,?` |
+| 命令面板（列出全部命令） | `,;` |
 | Telescope 窗口增高/降低 | `Ctrl+Up` / `Ctrl+Down` |
 | Telescope 窗口加宽/缩窄 | `Ctrl+Right` / `Ctrl+Left` |
 | LSP 跳转定义/引用/声明/实现 | `gd` / `gr` / `gD` / `gi` |
@@ -169,7 +171,7 @@ Neovim 一侧按 Vim 现有功能逐项迁移到仍在维护的对应插件：
 - `.config/nvim/lua/plugins/formatting.lua`：conform.nvim 与 mason-conform 的格式化配置和保存时格式化规则。
 - `.config/nvim/lua/plugins/illuminate.lua`：光标下同词高亮，对应 coc-highlight。
 - `.config/nvim/lua/plugins/marks.lua`：marks.nvim，对应 vim-signature。
-- `.config/nvim/lua/plugins/misc.lua`：wakatime 等杂项插件。
+- `.config/nvim/lua/plugins/misc.lua`：wakatime 等杂项插件（显式指定本地 wakatime-cli、关闭自动更新，避免 Python SSL 报错）。
 - `.config/nvim/lua/plugins/motion.lua`：flash.nvim 标签跳转，对应 vim-easymotion。
 - `.config/nvim/lua/plugins/snippets.lua`：LuaSnip、friendly-snippets 与 cmp_luasnip，对应 ultisnips/vim-snippets。
 - `.config/nvim/lua/plugins/start_screen.lua`：启动页插件声明和加载时机。

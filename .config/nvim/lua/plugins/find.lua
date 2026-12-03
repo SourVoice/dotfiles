@@ -69,6 +69,10 @@ return {
             bind(keys.find_buffer, builtin.buffers, 'Buffers')
             bind(keys.find_document_symbols, builtin.lsp_document_symbols, 'Document symbols')
             bind(keys.find_workspace_symbols, builtin.lsp_dynamic_workspace_symbols, 'Workspace symbols')
+
+            -- 类 VSCode 的「快捷键 / 命令」面板：列出全部可用按键与命令，可模糊搜索并回车执行
+            bind(keys.keymap_palette, builtin.keymaps, 'Keymaps palette')
+            bind(keys.command_palette, builtin.commands, 'Commands palette')
         end,
     },
 }
