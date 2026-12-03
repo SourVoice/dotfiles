@@ -1,7 +1,7 @@
 return {
     {
         'nvim-telescope/telescope.nvim',
-        dependencies = {{'nvim-lua/popup.nvim'}, {'nvim-lua/plenary.nvim'}},
+        dependencies = { 'nvim-lua/plenary.nvim' },
         config = function()
             local action_state = require('telescope.actions.state')
             local function resize_picker(prompt_bufnr, dimension, amount)
@@ -51,16 +51,24 @@ return {
                 },
             })
 
-            local option = {noremap = true, silent = true }
-
             local keys = require("custom_keys")
             local builtin = require('telescope.builtin')
-            vim.keymap.set('n', keys.find_files, builtin.find_files, option)
-            vim.keymap.set('n', keys.live_grep, builtin.live_grep, option)
-            vim.keymap.set('n', keys.search_cursor, builtin.grep_string, option)
-            vim.keymap.set('n', keys.find_buffer, builtin.buffers, option)
-            vim.keymap.set('n', keys.find_document_symbols, builtin.lsp_document_symbols, option)
-            vim.keymap.set('n', keys.find_workspace_symbols, builtin.lsp_dynamic_workspace_symbols, option)
+            local map = vim.keymap.set
+
+            local function bind(lhs, picker, desc)
+                map('n', lhs, picker, { noremap = true, silent = true, desc = desc })
+            end
+
+            -- VSCode 风格的快速打开：Ctrl-P，以及 ,f
+            bind(keys.quick_open, builtin.find_files, 'Quick open files (VSCode style)')
+            bind(keys.find_files, builtin.find_files, 'Find files')
+
+            -- fzf 式模糊检索：全文 / 光标下单词 / 缓冲区 / 符号
+            bind(keys.live_grep, builtin.live_grep, 'Live grep')
+            bind(keys.search_cursor, builtin.grep_string, 'Grep word under cursor')
+            bind(keys.find_buffer, builtin.buffers, 'Buffers')
+            bind(keys.find_document_symbols, builtin.lsp_document_symbols, 'Document symbols')
+            bind(keys.find_workspace_symbols, builtin.lsp_dynamic_workspace_symbols, 'Workspace symbols')
         end,
     },
 }

@@ -11,7 +11,10 @@ vim.opt.completeopt = 'menuone,noselect'
 vim.opt.history = 1000
 vim.opt.startofline = true
 -- Mapping waiting time
-vim.opt.timeout = false
+-- 需要开启映射超时，否则 <leader>d / <leader>c 这类“既是完整映射又是更长映射前缀”的
+-- 快捷键永远不会被触发。1 秒与 which-key 的提示延迟保持一致。
+vim.opt.timeout = true
+vim.opt.timeoutlen = 1000
 vim.opt.ttimeout = true
 vim.opt.ttimeoutlen = 100
 
@@ -40,6 +43,13 @@ vim.opt.showcmd = true -- display command in bottom bar
 vim.opt.incsearch = true -- starts searching as soon as typing, without enter needed
 vim.opt.ignorecase = true -- ignore letter case when searching
 vim.opt.smartcase = true -- case insentive unless capitals used in search
+
+-- Options kept identical to .vimrc
+vim.opt.hlsearch = true -- .vimrc: set hlsearch
+vim.opt.gdefault = true -- .vimrc: set gdefault
+vim.opt.relativenumber = true -- .vimrc: set relativenumber
+vim.opt.mouse = 'a' -- .vimrc: set mouse=a
+vim.opt.iskeyword:append({ '_', '$', '@', '%', '#', '-', '/' }) -- .vimrc: set iskeyword+=_,$,@,%,#,-,/
 
 vim.opt.matchtime = 2 -- delay before showing matching paren
 vim.opt.mps = vim.o.mps .. ",<:>"
@@ -75,6 +85,7 @@ vim.opt.wildignore = 'deps,.svn,CVS,.git,.hg,*.o,*.a,*.class,*.mo,*.la,*.so,*.ob
 
 vim.cmd([[
     set noeb
+    set vb t_vb=
     set t_Co=256
     filetype    plugin indent on
     exec        "nohlsearch"

@@ -42,11 +42,13 @@ end, option)
 -- vim.cmd([[cnoreabbrev q Bdelete]])
 
 -- Supported by bufferline
-map('n', keys.pick_tab, ':BufferLinePick<CR>', option)
+map('n', keys.pick_buffer, ':BufferLinePick<CR>', { noremap = true, silent = true, desc = 'Pick buffer by number' })
 
 -- Supported by nvim-tree
 map('n', keys.file_explorer, ':Neotree position=left source=filesystem action=show toggle=true<CR>', option)
 map('n', keys.git_status, ':Neotree position=float source=git_status action=show toggle=true<CR>', option)
+-- Supported by vim-fugitive (.vimrc: <space>g opened the Coc gstatus list)
+map('n', keys.git_status_line, '<Cmd>Git<CR>', option)
 
 -- Supported by aerial
 map('n', keys.outline, ':AerialToggle! right<CR>', option)

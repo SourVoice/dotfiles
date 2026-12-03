@@ -1,8 +1,14 @@
 return {
+    -- File type icons (vim-devicons in .vimrc)
+    {
+        'nvim-tree/nvim-web-devicons',
+        config = function() require('plugins/nvim-web-devicons/config')() end,
+    },
+
     -- Status line
     {
         'nvim-lualine/lualine.nvim',
-        dependencies = { 'nvim-tree/nvim-web-devicons', opt = true },
+        dependencies = { 'nvim-tree/nvim-web-devicons' },
         config = function() require('plugins/lualine/config')() end,
     },
 
@@ -35,8 +41,9 @@ return {
 
     -- Tab line
     {
+        -- 不锁版本：v4.1.0 使用了 Neovim 0.12 已移除的 vim.tbl_add_reverse_lookup，
+        -- 跟踪上游以兼容当前 Neovim。
         'akinsho/bufferline.nvim', 
-        version = "v4.1.0", 
         dependencies = 'nvim-tree/nvim-web-devicons',
         config = function()
             local bufferline = require('bufferline')

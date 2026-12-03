@@ -1,12 +1,22 @@
 return {
     -- Syntax highlighting
+    -- nvim-treesitter 的 main 分支需要在本地编译解析器（依赖 C 编译器），
+    -- 而 master 分支在 Windows 上对预编译解析器更友好，所以锁定 master。
+    --
+    -- 本机没有 cc/gcc/clang/cl，GitHub 也不可达，因此不自动安装/编译解析器：
+    --   * 不设置 build = ':TSUpdate'（会在启动时同步下载而卡住）
+    --   * ensure_installed 留空、auto_install 关闭（否则每次启动都尝试编译并报
+    --     "No C compiler found"）
+    -- Neovim 自带 c/lua/vim/vimdoc/query/markdown 解析器，日常编辑配置足够；
+    -- 需要其它语言时，安装 C 编译器后执行 :TSInstall <语言>。
     {
         'nvim-treesitter/nvim-treesitter',
+        branch = 'master',
         config = function()
             require'nvim-treesitter.configs'.setup {
                 ensure_installed = { },
                 sync_install = false,
-                auto_install = true,
+                auto_install = false,
                 ignore_install = { },
 
                 highlight = {

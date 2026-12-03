@@ -1,37 +1,38 @@
+-- LSP 与语言服务器：coc.nvim 的 Neovim 对应实现（mason + nvim-lspconfig）。
 return {
     {
-        "williamboman/mason.nvim",
-        config = function() 
-            require("mason").setup({
+        'williamboman/mason.nvim',
+        config = function()
+            require('mason').setup({
                 ui = {
                     icons = {
-                        package_installed = "✓",
-                        package_pending = "➜",
-                        package_uninstalled = "✗"
+                        package_installed = '✓',
+                        package_pending = '➜',
+                        package_uninstalled = '✗',
                     },
-                    border = "rounded",
-                }
+                    border = 'rounded',
+                },
             })
         end,
     },
 
+    -- 对齐 .vimrc 中的 g:coc_global_extensions。
+    -- gopls 故意不在列表里：mason 需要本机具备 Go 工具链才能安装它。
     {
-        "williamboman/mason-lspconfig.nvim",
+        'williamboman/mason-lspconfig.nvim',
+        dependencies = { 'williamboman/mason.nvim', 'neovim/nvim-lspconfig' },
         config = function()
-            require("mason-lspconfig").setup()
-            require("mason-lspconfig").setup_handlers {
-                -- The first entry (without a key) will be the default handler
-                -- and will be called for each installed server that doesn't have
-                -- a dedicated handler.
-                function (server_name) -- default handler (optional)
-                    require("lspconfig")[server_name].setup {}
-                end,
-                -- Next, you can provide a dedicated handler for specific servers.
-                -- For example, a handler override for the `rust_analyzer`:
-                -- ["rust_analyzer"] = function ()
-                --     require("rust-tools").setup {}
-                -- end
-            }
+            require('mason-lspconfig').setup({
+                ensure_installed = {
+                    'clangd', -- coc-clangd
+                    'pyright', -- coc-pyright
+                    'jsonls', -- coc-json
+                    'bashls', -- coc-sh
+                    'cmake', -- coc-cmake
+                    'rust_analyzer', -- coc-rust-analyzer
+                    'vimls', -- coc-vimlsp
+                },
+            })
         end,
     },
 
@@ -39,29 +40,4 @@ return {
         'neovim/nvim-lspconfig',
         config = function() require('plugins/lspconfig/config')() end,
     },
-
-    {
-        'jose-elias-alvarez/null-ls.nvim',
-        dependencies = {'nvim-lua/plenary.nvim'},
-        config = function() 
-            local null_ls = require("null-ls")
-
-            null_ls.setup()
-        end,
-    },
-
-    {
-        "jay-babu/mason-null-ls.nvim",
-        event = { "BufReadPre", "BufNewFile" },
-        dependencies = {
-            "williamboman/mason.nvim",
-            "jose-elias-alvarez/null-ls.nvim",
-        },
-        config = function()
-            require("mason-null-ls").setup({
-                automatic_setup = true,
-            })
-        end,
-    },
-
 }
